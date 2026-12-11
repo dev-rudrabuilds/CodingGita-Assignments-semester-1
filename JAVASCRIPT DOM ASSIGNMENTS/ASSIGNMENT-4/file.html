@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Live Character Counter</title>
+</head>
+<body>
+
+    <h2>Live Character Counter</h2>
+
+    <textarea id="textInput" placeholder="Start typing..." rows="5" cols="40"></textarea>
+
+    <p>Character Count: <span id="count">0</span></p>
+
+    <script>
+        let textInput = document.getElementById("textInput");
+        let count = document.getElementById("count");
+
+        textInput.addEventListener("input", function() {
+            let length = textInput.value.length;
+
+            count.innerText = length;
+
+            if (length > 40) {
+                count.style.color = "red";
+            } else {
+                count.style.color = "black";
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Submission Message</title>
+</head>
+<body>
+
+    <h2>Registration Form</h2>
+
+    <form id="myForm">
+        <input type="text" id="name" placeholder="Enter your name" required>
+        <button type="submit">Submit</button>
+    </form>
+
+    <p id="message"></p>
+
+    <script>
+        let form = document.getElementById("myForm");
+        let nameInput = document.getElementById("name");
+        let message = document.getElementById("message");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            let name = nameInput.value;
+
+            message.innerHTML = "Thank you, " + name + "! Your form has been submitted.";
+
+            nameInput.value = "";
+        });
+    </script>
+
+</body>
+</html>

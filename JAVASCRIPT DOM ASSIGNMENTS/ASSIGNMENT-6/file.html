@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Keyboard Color Changer</title>
+
+    <style>
+        #box {
+            width: 200px;
+            height: 200px;
+            background-color: blue;
+            margin: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Keyboard Color Changer</h2>
+
+    <p>Press the SPACE key to change the box color.</p>
+
+    <div id="box"></div>
+
+    <script>
+        let box = document.getElementById("box");
+
+        document.addEventListener("keydown", function(event) {
+
+            if (event.code === "Space") {
+                let randomColor = "#" + Math.floor(Math.random() * 16777215).toString(16).padStart(6, "0");
+
+                box.style.backgroundColor = randomColor;
+            }
+
+        });
+    </script>
+
+</body>
+</html>
